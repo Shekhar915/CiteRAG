@@ -54,3 +54,9 @@ def test_source_filter():
     index.add([make_chunk("alpha", 0, "one.txt"), make_chunk("alpha", 0, "two.txt")])
     hits = index.search("alpha", source="two.txt")
     assert [h.chunk.source for h in hits] == ["two.txt"]
+
+
+def test_top_k_limits_bm25_results():
+    index = BM25Index()
+    index.add([make_chunk(f"refund policy {i}", i) for i in range(5)])
+    assert len(index.search("refund", top_k=2)) == 2
