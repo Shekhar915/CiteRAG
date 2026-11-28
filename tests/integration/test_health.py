@@ -22,3 +22,10 @@ def test_ready_reports_missing_key(monkeypatch):
 def test_ready_reports_configured(monkeypatch):
     monkeypatch.setattr(health, "get_settings", lambda: Settings(_env_file=None, gemini_api_key="k"))
     assert client.get("/ready").json()["status"] == "ready"
+
+def test_unknown_route_returns_404():
+    assert client.get("/nope").status_code == 404
+
+
+def test_health_rejects_post():
+    assert client.post("/health").status_code == 405
