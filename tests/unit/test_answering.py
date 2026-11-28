@@ -74,3 +74,16 @@ def test_out_of_range_marker_is_ignored():
 def test_content_text_handles_part_lists():
     assert content_text([{"text": "hel"}, "lo"]) == "hello"
     assert content_text(None) == ""
+
+
+def test_snippet_is_truncated_in_citation():
+    from citerag.agent.answering import SNIPPET_CHARS, to_citation
+
+    citation = to_citation(hit("x" * (SNIPPET_CHARS + 50)))
+    assert len(citation.snippet) == SNIPPET_CHARS
+
+
+def test_citations_follow_the_order_of_retrieval():
+    hits = [hit("first", index=0), hit("second", index=1), hit("third", index=2)]
+    chosen = cited_hits("Both [3] and [1] agree.", hits)
+    assert [h.chunk.index for h in chosen] == [0, 2]
