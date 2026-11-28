@@ -45,3 +45,9 @@ def test_load_document_dispatches_text(tmp_path):
     f = tmp_path / "a.txt"
     f.write_text("hello", encoding="utf-8")
     assert load_document(f)[0].text == "hello"
+
+def test_load_document_accepts_markdown_extension_variants(tmp_path):
+    for name in ("a.md", "b.markdown", "c.txt"):
+        f = tmp_path / name
+        f.write_text("content", encoding="utf-8")
+        assert load_document(f)[0].source == name
