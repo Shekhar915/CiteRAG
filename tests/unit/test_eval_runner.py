@@ -1,0 +1,48 @@
+from citerag.evaluation.__main__ import main
+from citerag.evaluation.dataset import GoldenItem
+from citerag.evaluation.runner import EvalReport, HashingEmbedder, evaluate, is_relevant, passes_gate
+from citerag.ingestion.chunker import Chunk
+from citerag.retrieval.vectorstore import SearchHit
+
+
+def hit(text, source="a.md"):
+    return SearchHit(Chunk(text=text, source=source, index=0, start=0, end=len(text)), 1.0)
+
+
+ITEM = GoldenItem("q", "a.md", "30 days")
+
+
+def test_relevance_needs_matching_source_and_evidence():
+    assert is_relevant(hit("within 30 days"), ITEM)
+    assert not is_relevant(hit("within 30 days", source="b.md"), ITEM)
+    assert not is_relevant(hit("nothing here"), ITEM)
+
+
+def test_evaluate_scores_rank_and_lists_misses():
+    answers = {"q": [hit("noise"), hit("30 days")], "lost": [hit("noise")]}
+    items = [ITEM, GoldenItem("lost", "a.md", "30 days")]
+    report = evaluate(lambda q, k: answers[q], items, k=5)
+    assert report.hit_rate == 0.5
+    assert report.mrr == 0.25
+    assert report.misses == ["lost"]
+
+
+def test_gate_fails_below_threshold():
+    report = EvalReport(k=5, total=10, hit_rate=0.7, mrr=0.5)
+    assert passes_gate(report, 0.6, 0.4) is True
+    assert passes_gate(report, 0.8, 0.4) is False
+
+
+def test_hashing_embedder_is_deterministic_and_normalised():
+    e = HashingEmbedder()
+    assert e.embed_query("refund policy") == e.embed_query("refund policy")
+    assert abs(sum(v * v for v in e.embed_query("refund policy")) - 1.0) < 1e-9
+
+
+def test_cli_passes_on_repository_golden_set(capsys):
+    assert main([]) == 0
+    assert "PASS" in capsys.readouterr().out
+
+
+def test_cli_fails_when_threshold_is_impossible():
+    assert main(["--min-mrr", "1.1"]) == 1
