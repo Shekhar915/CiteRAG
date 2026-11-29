@@ -1,0 +1,22 @@
+import logging
+
+from fastapi.testclient import TestClient
+
+from citerag.api.main import app
+
+client = TestClient(app)
+
+
+def test_response_carries_a_request_id():
+    assert client.get("/health").headers["X-Request-ID"]
+
+
+def test_incoming_request_id_is_echoed():
+    response = client.get("/health", headers={"X-Request-ID": "abc123"})
+    assert response.headers["X-Request-ID"] == "abc123"
+
+
+def test_request_is_logged_with_status(caplog):
+    with caplog.at_level(logging.INFO, logger="citerag.request"):
+        client.get("/health")
+    assert any("/health -> 200" in r.message for r in caplog.records)
