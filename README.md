@@ -3,13 +3,12 @@
 Agentic RAG service that answers from your documents with citations, and
 scores its own answers with an evaluation harness.
 
-> Status: day 10. Upload documents, ask questions and get answers with numbered
-> citations, through the API or a web UI. Retrieval is hybrid (BM25 plus
-> vectors, merged with Reciprocal Rank Fusion), and an optional LangGraph agent
-> grades the retrieved passages and rewrites weak queries. When the documents
-> don't cover a question, the answer says so. Next: the evaluation harness and
-> a Chroma-backed store (tests and the UI currently use an in-memory index).
-> See [REQUIREMENTS.md](REQUIREMENTS.md) for the scope and milestones.
+> Status: feature complete for the planned scope, with the gaps listed under
+> "Known limits". Upload documents, ask questions and get answers with numbered
+> citations through the API or a web UI. Retrieval is hybrid (BM25 plus vectors,
+> merged with Reciprocal Rank Fusion), an optional LangGraph agent grades the
+> retrieved passages and rewrites weak queries, and a retrieval evaluation gate
+> runs in CI. See [REQUIREMENTS.md](REQUIREMENTS.md) for the scope.
 
 ## Structure
 
@@ -77,3 +76,28 @@ chunks, so outdated text is never retrieved or cited. Use the bin button next to
 a document to remove it.
 
 The index is kept in memory, so documents must be uploaded again after a restart.
+
+## Evaluation
+
+```bash
+python -m citerag.evaluation
+```
+
+Scores hit rate and MRR on a golden set in [evals/](evals/README.md) and exits
+non-zero below the thresholds. CI runs it on every push.
+
+## Security and operations
+
+- Set `API_KEY` to require an `X-API-Key` header on `/v1/*`. Health routes stay public.
+- Every request is logged with method, path, status and latency, and carries an
+  `X-Request-ID` header.
+- `docker compose -f deploy/docker-compose.yml up --build` starts the API (8000)
+  and the web UI (8501); it reads settings from `.env`.
+
+## Known limits
+
+- The index is in memory, so documents are lost on restart. A Chroma-backed store is not built yet.
+- Answer faithfulness and relevance are not scored; the harness measures retrieval only.
+- There is no streaming endpoint, no tracing backend and no token cost tracking.
+- The Dockerfile has not been built in CI.
+- Documents are identified by file name.
