@@ -1,0 +1,24 @@
+import pytest
+
+from citerag.evaluation.metrics import first_relevant_rank, hit_rate, mean_reciprocal_rank
+
+
+def test_first_relevant_rank():
+    assert first_relevant_rank([False, True, True]) == 2
+    assert first_relevant_rank([False, False]) is None
+    assert first_relevant_rank([]) is None
+
+
+def test_hit_rate_respects_k():
+    ranks = [1, 3, None, 6]
+    assert hit_rate(ranks, k=1) == 0.25
+    assert hit_rate(ranks, k=5) == 0.5
+
+
+def test_mrr_counts_misses_as_zero():
+    assert mean_reciprocal_rank([1, 2, None, 4]) == pytest.approx((1 + 0.5 + 0 + 0.25) / 4)
+
+
+def test_empty_inputs_give_zero():
+    assert hit_rate([], 5) == 0.0
+    assert mean_reciprocal_rank([]) == 0.0
