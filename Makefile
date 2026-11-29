@@ -11,3 +11,6 @@ run:
 
 ui:
 	streamlit run src/citerag/ui/app.py
+
+eval:
+	python -m citerag.evaluation

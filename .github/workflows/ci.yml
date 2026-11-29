@@ -16,3 +16,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
+      - name: Retrieval regression gate
+        run: python -m citerag.evaluation --min-hit-rate 0.8 --min-mrr 0.6
