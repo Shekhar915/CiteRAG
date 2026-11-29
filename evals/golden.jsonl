@@ -1,0 +1,12 @@
+{"question": "How many days do I have to request a refund?", "source": "refund_policy.md", "evidence": "within 30 days of purchase"}
+{"question": "How long does it take to process an approved refund?", "source": "refund_policy.md", "evidence": "14 business days"}
+{"question": "Can I get a refund on a gift card?", "source": "refund_policy.md", "evidence": "Gift cards are non-refundable"}
+{"question": "When is a digital product refundable?", "source": "refund_policy.md", "evidence": "download link has not been used"}
+{"question": "How much does express shipping cost?", "source": "shipping_guide.md", "evidence": "costs 12 EUR"}
+{"question": "Is shipping free?", "source": "shipping_guide.md", "evidence": "free for orders above 50 EUR"}
+{"question": "Which countries do you ship to?", "source": "shipping_guide.md", "evidence": "European Union"}
+{"question": "What happens if my parcel is lost?", "source": "shipping_guide.md", "evidence": "Lost parcels are replaced"}
+{"question": "How is customer data encrypted?", "source": "security_overview.txt", "evidence": "AES-256"}
+{"question": "How long are backups kept?", "source": "security_overview.txt", "evidence": "35 days"}
+{"question": "How fast are security incidents reported?", "source": "security_overview.txt", "evidence": "within 72 hours"}
+{"question": "What is the minimum password length?", "source": "security_overview.txt", "evidence": "at least 12 characters"}
