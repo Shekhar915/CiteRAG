@@ -73,3 +73,8 @@ def test_cli_writes_json_report(tmp_path):
     assert main(["--output", str(out)]) == 0
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["total"] >= 10 and data["hit_rate"] >= 0.8
+
+
+def test_cli_reports_missing_corpus_folder(tmp_path, capsys):
+    assert main(["--corpus", str(tmp_path / "missing")]) == 2
+    assert "corpus folder not found" in capsys.readouterr().out

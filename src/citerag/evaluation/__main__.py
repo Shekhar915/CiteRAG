@@ -34,6 +34,9 @@ def main(argv: list[str] | None = None) -> int:
     pipeline = QAPipeline(
         embedder=embedder, store=InMemoryVectorStore(), bm25=BM25Index(), llm=None, settings=settings
     )
+    if not args.corpus.is_dir():
+        print(f"error: corpus folder not found: {args.corpus}")
+        return 2
     for path in sorted(args.corpus.iterdir()):
         if path.is_file():
             pipeline.ingest(path)
