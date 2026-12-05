@@ -20,3 +20,8 @@ def test_request_is_logged_with_status(caplog):
     with caplog.at_level(logging.INFO, logger="citerag.request"):
         client.get("/health")
     assert any("/health -> 200" in r.message for r in caplog.records)
+
+
+def test_generated_request_ids_are_unique():
+    ids = {client.get("/health").headers["X-Request-ID"] for _ in range(5)}
+    assert len(ids) == 5
