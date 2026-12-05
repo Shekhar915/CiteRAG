@@ -46,3 +46,14 @@ def test_cli_passes_on_repository_golden_set(capsys):
 
 def test_cli_fails_when_threshold_is_impossible():
     assert main(["--min-mrr", "1.1"]) == 1
+
+
+def test_report_format_lists_misses():
+    text = EvalReport(k=5, total=2, hit_rate=0.5, mrr=0.25, misses=["lost question"]).format()
+    assert "hit rate @5: 0.500" in text
+    assert "lost question" in text
+
+
+def test_empty_golden_set_scores_zero():
+    report = evaluate(lambda q, k: [], [], k=5)
+    assert (report.total, report.hit_rate, report.mrr) == (0, 0.0, 0.0)
