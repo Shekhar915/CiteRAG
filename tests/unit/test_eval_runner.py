@@ -64,3 +64,12 @@ def test_report_to_json_round_trips():
 
     data = json.loads(EvalReport(k=3, total=4, hit_rate=0.75, mrr=0.5, misses=["q"]).to_json())
     assert data == {"k": 3, "total": 4, "hit_rate": 0.75, "mrr": 0.5, "misses": ["q"]}
+
+
+def test_cli_writes_json_report(tmp_path):
+    import json
+
+    out = tmp_path / "report.json"
+    assert main(["--output", str(out)]) == 0
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["total"] >= 10 and data["hit_rate"] >= 0.8

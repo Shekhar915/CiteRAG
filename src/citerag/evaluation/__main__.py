@@ -18,6 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--min-hit-rate", type=float, default=0.8)
     parser.add_argument("--min-mrr", type=float, default=0.6)
+    parser.add_argument("--output", type=Path, help="also write the report as JSON to this file")
     parser.add_argument("--gemini", action="store_true", help="use real Gemini embeddings")
     args = parser.parse_args(argv)
 
@@ -42,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
 
     report = evaluate(retrieve, load_golden(args.golden), k=args.k)
     print(report.format())
+    if args.output:
+        args.output.write_text(report.to_json(), encoding="utf-8")
     if not passes_gate(report, args.min_hit_rate, args.min_mrr):
         print("FAIL: below the regression threshold")
         return 1
