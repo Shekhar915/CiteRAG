@@ -57,3 +57,10 @@ def test_report_format_lists_misses():
 def test_empty_golden_set_scores_zero():
     report = evaluate(lambda q, k: [], [], k=5)
     assert (report.total, report.hit_rate, report.mrr) == (0, 0.0, 0.0)
+
+
+def test_report_to_json_round_trips():
+    import json
+
+    data = json.loads(EvalReport(k=3, total=4, hit_rate=0.75, mrr=0.5, misses=["q"]).to_json())
+    assert data == {"k": 3, "total": 4, "hit_rate": 0.75, "mrr": 0.5, "misses": ["q"]}

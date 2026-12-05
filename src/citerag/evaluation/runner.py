@@ -1,4 +1,5 @@
 import hashlib
+import json
 import math
 import re
 from dataclasses import dataclass, field
@@ -39,6 +40,18 @@ class EvalReport:
     hit_rate: float
     mrr: float
     misses: list[str] = field(default_factory=list)
+
+    def to_json(self) -> str:
+        return json.dumps(
+            {
+                "k": self.k,
+                "total": self.total,
+                "hit_rate": round(self.hit_rate, 4),
+                "mrr": round(self.mrr, 4),
+                "misses": self.misses,
+            },
+            indent=2,
+        )
 
     def format(self) -> str:
         lines = [
