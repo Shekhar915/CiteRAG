@@ -28,3 +28,20 @@ def test_repository_golden_set_is_valid():
     items = load_golden(Path(__file__).resolve().parents[2] / "evals" / "golden.jsonl")
     assert len(items) >= 10
     assert all(i.evidence for i in items)
+
+
+def test_golden_questions_are_unique():
+    from pathlib import Path
+
+    items = load_golden(Path(__file__).resolve().parents[2] / "evals" / "golden.jsonl")
+    questions = [i.question for i in items]
+    assert len(questions) == len(set(questions))
+
+
+def test_every_golden_source_exists_in_the_corpus_and_contains_its_evidence():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2] / "evals"
+    for item in load_golden(root / "golden.jsonl"):
+        text = (root / "corpus" / item.source).read_text(encoding="utf-8")
+        assert item.evidence.lower() in " ".join(text.lower().split()), item.question
