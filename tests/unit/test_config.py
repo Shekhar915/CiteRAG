@@ -18,3 +18,12 @@ def test_settings_read_environment(monkeypatch):
     settings = Settings(_env_file=None)
     assert settings.gemini_model == "gemini-test"
     assert settings.chunk_size == 500
+
+def test_example_env_lists_every_setting():
+    from pathlib import Path
+
+    from citerag.core.config import Settings
+
+    text = (Path(__file__).resolve().parents[2] / ".env.example").read_text(encoding="utf-8")
+    for name in Settings.model_fields:
+        assert f"{name.upper()}=" in text, name
