@@ -78,3 +78,8 @@ def test_cli_writes_json_report(tmp_path):
 def test_cli_reports_missing_corpus_folder(tmp_path, capsys):
     assert main(["--corpus", str(tmp_path / "missing")]) == 2
     assert "corpus folder not found" in capsys.readouterr().out
+
+
+def test_cli_rejects_non_positive_k(capsys):
+    assert main(["--k", "0"]) == 2
+    assert "--k must be at least 1" in capsys.readouterr().out

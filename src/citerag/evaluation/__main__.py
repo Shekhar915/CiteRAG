@@ -21,6 +21,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, help="also write the report as JSON to this file")
     parser.add_argument("--gemini", action="store_true", help="use real Gemini embeddings")
     args = parser.parse_args(argv)
+    if args.k < 1:
+        print("error: --k must be at least 1")
+        return 2
 
     if args.gemini:
         from citerag.retrieval.embeddings import build_embedder
