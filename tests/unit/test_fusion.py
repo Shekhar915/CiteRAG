@@ -30,3 +30,8 @@ def test_empty_rankings_give_empty_result():
 
 def test_top_k_zero_returns_nothing():
     assert reciprocal_rank_fusion([[hit(0)]], top_k=0) == []
+
+
+def test_single_ranking_keeps_its_order():
+    ranking = [hit(0), hit(1), hit(2)]
+    assert [h.chunk.index for h in reciprocal_rank_fusion([ranking], top_k=3)] == [0, 1, 2]
