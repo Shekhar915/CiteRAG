@@ -45,3 +45,16 @@ def test_every_golden_source_exists_in_the_corpus_and_contains_its_evidence():
     for item in load_golden(root / "golden.jsonl"):
         text = (root / "corpus" / item.source).read_text(encoding="utf-8")
         assert item.evidence.lower() in " ".join(text.lower().split()), item.question
+
+
+def test_load_golden_reads_non_ascii_text(tmp_path):
+    f = tmp_path / "g.jsonl"
+    f.write_text('{"question": "¿Cuánto cuesta?", "source": "a.md", "evidence": "12 €"}\n', encoding="utf-8")
+    assert load_golden(f)[0].question == "¿Cuánto cuesta?"
+
+
+def test_invalid_json_line_is_reported(tmp_path):
+    f = tmp_path / "g.jsonl"
+    f.write_text("not json\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="line 1"):
+        load_golden(f)
