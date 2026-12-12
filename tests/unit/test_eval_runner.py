@@ -88,3 +88,12 @@ def test_cli_rejects_non_positive_k(capsys):
 def test_gate_passes_exactly_at_the_threshold():
     report = EvalReport(k=5, total=10, hit_rate=0.8, mrr=0.6)
     assert passes_gate(report, 0.8, 0.6) is True
+
+
+def test_evidence_matching_ignores_case():
+    assert is_relevant(hit("Within 30 DAYS of purchase"), ITEM)
+
+
+def test_rank_two_gives_half_reciprocal_rank():
+    report = evaluate(lambda q, k: [hit("noise"), hit("30 days")], [ITEM], k=5)
+    assert report.mrr == 0.5 and report.hit_rate == 1.0
