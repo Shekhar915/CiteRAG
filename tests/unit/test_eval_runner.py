@@ -83,3 +83,8 @@ def test_cli_reports_missing_corpus_folder(tmp_path, capsys):
 def test_cli_rejects_non_positive_k(capsys):
     assert main(["--k", "0"]) == 2
     assert "--k must be at least 1" in capsys.readouterr().out
+
+
+def test_gate_passes_exactly_at_the_threshold():
+    report = EvalReport(k=5, total=10, hit_rate=0.8, mrr=0.6)
+    assert passes_gate(report, 0.8, 0.6) is True
