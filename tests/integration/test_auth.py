@@ -37,3 +37,13 @@ def test_auth_is_off_when_no_key_configured(monkeypatch):
 
 def test_health_stays_public(monkeypatch):
     assert use_key(monkeypatch, "secret").get("/health").status_code == 200
+
+
+def test_empty_key_header_is_rejected_when_key_is_set(monkeypatch):
+    client = use_key(monkeypatch, "secret")
+    response = client.post("/v1/ask", json={"question": "valid question"}, headers={"X-API-Key": ""})
+    assert response.status_code == 401
+
+
+def test_documents_delete_requires_key(monkeypatch):
+    assert use_key(monkeypatch, "secret").delete("/v1/documents/a.txt").status_code == 401
