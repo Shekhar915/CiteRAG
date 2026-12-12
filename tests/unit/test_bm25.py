@@ -60,3 +60,9 @@ def test_top_k_limits_bm25_results():
     index = BM25Index()
     index.add([make_chunk(f"refund policy {i}", i) for i in range(5)])
     assert len(index.search("refund", top_k=2)) == 2
+
+
+def test_query_with_only_unknown_terms_returns_nothing():
+    index = BM25Index()
+    index.add([make_chunk("refund policy")])
+    assert index.search("zebra", top_k=3) == []
