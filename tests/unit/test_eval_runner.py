@@ -97,3 +97,17 @@ def test_evidence_matching_ignores_case():
 def test_rank_two_gives_half_reciprocal_rank():
     report = evaluate(lambda q, k: [hit("noise"), hit("30 days")], [ITEM], k=5)
     assert report.mrr == 0.5 and report.hit_rate == 1.0
+
+
+def test_hashing_embedder_respects_dimension_setting():
+    assert len(HashingEmbedder(dims=32).embed_query("anything")) == 32
+
+
+def test_similar_texts_score_higher_than_unrelated_ones():
+    from citerag.retrieval.vectorstore import cosine
+
+    e = HashingEmbedder()
+    query = e.embed_query("refund within thirty days")
+    close = e.embed_documents(["refunds are issued within thirty days"])[0]
+    far = e.embed_documents(["express shipping costs twelve euros"])[0]
+    assert cosine(query, close) > cosine(query, far)
