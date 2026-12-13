@@ -111,3 +111,22 @@ def test_similar_texts_score_higher_than_unrelated_ones():
     close = e.embed_documents(["refunds are issued within thirty days"])[0]
     far = e.embed_documents(["express shipping costs twelve euros"])[0]
     assert cosine(query, close) > cosine(query, far)
+
+
+def test_cli_reports_missing_golden_file(tmp_path, capsys):
+    assert main(["--golden", str(tmp_path / "nope.jsonl")]) == 2
+    assert "golden file not found" in capsys.readouterr().out
+
+
+def test_cli_skips_unsupported_corpus_files(tmp_path, capsys):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "a.txt").write_text("Express shipping costs 12 EUR", encoding="utf-8")
+    (corpus / "junk.bin").write_bytes(b"\x00\x01")
+    golden = tmp_path / "g.jsonl"
+    golden.write_text(
+        '{"question": "How much is express shipping?", "source": "a.txt", "evidence": "12 EUR"}\n',
+        encoding="utf-8",
+    )
+    assert main(["--corpus", str(corpus), "--golden", str(golden)]) == 0
+    assert "skipped junk.bin" in capsys.readouterr().out

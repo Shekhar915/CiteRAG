@@ -41,12 +41,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: corpus folder not found: {args.corpus}")
         return 2
     for path in sorted(args.corpus.iterdir()):
-        if path.is_file():
+        if not path.is_file():
+            continue
+        try:
             pipeline.ingest(path)
+        except ValueError as exc:
+            print(f"skipped {path.name}: {exc}")
 
     def retrieve(question: str, k: int):
         return hybrid_search(question, pipeline.embedder, pipeline.store, pipeline.bm25, top_k=k)
 
+    if not args.golden.is_file():
+        print(f"error: golden file not found: {args.golden}")
+        return 2
     report = evaluate(retrieve, load_golden(args.golden), k=args.k)
     print(report.format())
     if args.output:
