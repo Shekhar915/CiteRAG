@@ -23,3 +23,12 @@ def test_ask_response_holds_citations():
 def test_citation_page_must_be_positive():
     with pytest.raises(ValidationError):
         Citation(source="a.pdf", chunk_index=0, page=0)
+
+
+def test_ask_response_defaults_to_grounded_with_no_citations():
+    response = AskResponse(answer="ok")
+    assert response.grounded is True and response.citations == []
+
+
+def test_ask_request_accepts_the_longest_allowed_question():
+    assert AskRequest(question="x" * 2000).question == "x" * 2000
