@@ -49,3 +49,7 @@ def test_chunk_pages_keeps_page_numbers_and_unique_indexes():
     chunks = chunk_pages(pages, size=120, overlap=20)
     assert {c.page for c in chunks} == {1, 2}
     assert [c.index for c in chunks] == list(range(len(chunks)))
+
+def test_chunk_text_is_deterministic():
+    text = "word " * 500
+    assert chunk_text(text, "a.txt", 200, 20) == chunk_text(text, "a.txt", 200, 20)
