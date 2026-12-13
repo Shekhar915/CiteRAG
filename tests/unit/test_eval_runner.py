@@ -130,3 +130,21 @@ def test_cli_skips_unsupported_corpus_files(tmp_path, capsys):
     )
     assert main(["--corpus", str(corpus), "--golden", str(golden)]) == 0
     assert "skipped junk.bin" in capsys.readouterr().out
+
+
+def test_empty_golden_file_fails_the_gate(tmp_path):
+    golden = tmp_path / "g.jsonl"
+    golden.write_text("", encoding="utf-8")
+    assert main(["--golden", str(golden)]) == 1
+
+
+def test_cli_ignores_subfolders_in_the_corpus(tmp_path):
+    corpus = tmp_path / "corpus"
+    (corpus / "nested").mkdir(parents=True)
+    (corpus / "a.txt").write_text("Express shipping costs 12 EUR", encoding="utf-8")
+    golden = tmp_path / "g.jsonl"
+    golden.write_text(
+        '{"question": "How much is express shipping?", "source": "a.txt", "evidence": "12 EUR"}\n',
+        encoding="utf-8",
+    )
+    assert main(["--corpus", str(corpus), "--golden", str(golden)]) == 0
