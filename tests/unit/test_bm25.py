@@ -66,3 +66,9 @@ def test_query_with_only_unknown_terms_returns_nothing():
     index = BM25Index()
     index.add([make_chunk("refund policy")])
     assert index.search("zebra", top_k=3) == []
+
+
+def test_search_is_case_insensitive():
+    index = BM25Index()
+    index.add([make_chunk("Refund Policy")])
+    assert len(index.search("REFUND", top_k=3)) == 1
