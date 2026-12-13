@@ -52,3 +52,7 @@ def test_search_can_filter_by_source():
 
 def test_cosine_with_zero_vector_is_zero():
     assert cosine([0.0, 0.0], [1.0, 2.0]) == 0.0
+
+
+def test_search_on_empty_store_returns_nothing():
+    assert InMemoryVectorStore().search([1.0, 0.0], top_k=3) == []
