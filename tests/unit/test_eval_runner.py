@@ -148,3 +148,13 @@ def test_cli_ignores_subfolders_in_the_corpus(tmp_path):
         encoding="utf-8",
     )
     assert main(["--corpus", str(corpus), "--golden", str(golden)]) == 0
+
+
+def test_report_without_misses_has_no_missed_section():
+    text = EvalReport(k=5, total=3, hit_rate=1.0, mrr=1.0).format()
+    assert "missed questions" not in text
+    assert "questions: 3" in text
+
+
+def test_embedding_empty_text_gives_a_zero_vector():
+    assert set(HashingEmbedder(dims=8).embed_query("")) == {0.0}
