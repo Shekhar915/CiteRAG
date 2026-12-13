@@ -47,3 +47,10 @@ def test_empty_key_header_is_rejected_when_key_is_set(monkeypatch):
 
 def test_documents_delete_requires_key(monkeypatch):
     assert use_key(monkeypatch, "secret").delete("/v1/documents/a.txt").status_code == 401
+
+
+def test_rejected_requests_still_carry_a_request_id(monkeypatch):
+    client = use_key(monkeypatch, "secret")
+    response = client.post("/v1/ask", json={"question": "valid question"})
+    assert response.status_code == 401
+    assert response.headers["X-Request-ID"]
