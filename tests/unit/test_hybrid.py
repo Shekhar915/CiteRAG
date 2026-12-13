@@ -60,3 +60,18 @@ def test_empty_query_is_rejected():
 
 def test_index_hybrid_handles_empty_input():
     assert index_hybrid([], FakeEmbedder(), InMemoryVectorStore(), BM25Index()) == 0
+
+
+def test_blank_query_is_rejected():
+    import pytest
+
+    from citerag.retrieval.bm25 import BM25Index
+    from citerag.retrieval.hybrid import hybrid_search
+    from citerag.retrieval.vectorstore import InMemoryVectorStore
+
+    class Embedder:
+        def embed_query(self, text):
+            return [1.0, 0.0]
+
+    with pytest.raises(ValueError):
+        hybrid_search("   ", Embedder(), InMemoryVectorStore(), BM25Index())
