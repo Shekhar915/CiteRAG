@@ -22,3 +22,15 @@ def test_mrr_counts_misses_as_zero():
 def test_empty_inputs_give_zero():
     assert hit_rate([], 5) == 0.0
     assert mean_reciprocal_rank([]) == 0.0
+
+
+def test_hit_rate_with_k_zero_is_zero():
+    assert hit_rate([1, 2], k=0) == 0.0
+
+
+def test_mrr_of_all_misses_is_zero():
+    assert mean_reciprocal_rank([None, None]) == 0.0
+
+
+def test_perfect_ranking_has_mrr_one():
+    assert mean_reciprocal_rank([1, 1, 1]) == 1.0
