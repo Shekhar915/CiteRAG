@@ -87,3 +87,18 @@ def test_citations_follow_the_order_of_retrieval():
     hits = [hit("first", index=0), hit("second", index=1), hit("third", index=2)]
     chosen = cited_hits("Both [3] and [1] agree.", hits)
     assert [h.chunk.index for h in chosen] == [0, 2]
+
+
+def test_context_separates_passages_with_blank_lines():
+    context = build_context([hit("one", 0), hit("two", 1)])
+    assert "\n\n[2]" in context
+
+
+def test_context_names_the_source_file():
+    assert "(report.pdf, page 3)" in build_context([hit("text", source="report.pdf", page=3)])
+
+
+def test_system_prompt_demands_the_not_found_token():
+    from citerag.agent.answering import NOT_FOUND_TOKEN, SYSTEM_PROMPT
+
+    assert NOT_FOUND_TOKEN in SYSTEM_PROMPT
