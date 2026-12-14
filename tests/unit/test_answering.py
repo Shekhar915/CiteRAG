@@ -102,3 +102,13 @@ def test_system_prompt_demands_the_not_found_token():
     from citerag.agent.answering import NOT_FOUND_TOKEN, SYSTEM_PROMPT
 
     assert NOT_FOUND_TOKEN in SYSTEM_PROMPT
+
+
+def test_citation_markers_with_repeats_select_each_hit_once():
+    hits = [hit("a", 0), hit("b", 1)]
+    assert len(cited_hits("See [1], [1] and [1].", hits)) == 1
+
+
+def test_content_text_strips_whitespace_and_none():
+    assert content_text("  hi \n") == "hi"
+    assert content_text(None) == ""
