@@ -69,3 +69,26 @@ def test_no_hits_skips_grading_and_never_calls_answer():
     assert response.grounded is False
     assert llm.calls["grade"] == 0
     assert llm.calls["answer"] == 0
+
+
+def test_grade_verdict_is_case_insensitive():
+    llm = ScriptedLLM(grades=["  YES, it does"])
+    assert run_agent("q?", lambda q: [hit()], llm).grounded is True
+
+
+def test_empty_rewrite_keeps_the_original_query():
+    queries = []
+
+    def search(query):
+        queries.append(query)
+        return [hit()]
+
+    llm = ScriptedLLM(grades=["no", "yes"], rewrite="")
+    run_agent("original question", search, llm)
+    assert queries == ["original question", "original question"]
+
+
+def test_single_attempt_never_rewrites():
+    llm = ScriptedLLM(grades=["no"])
+    response = run_agent("q?", lambda q: [hit()], llm, max_attempts=1)
+    assert response.grounded is False and llm.calls["rewrite"] == 0
