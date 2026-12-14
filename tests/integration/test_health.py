@@ -29,3 +29,8 @@ def test_unknown_route_returns_404():
 
 def test_health_rejects_post():
     assert client.post("/health").status_code == 405
+
+
+def test_openapi_lists_the_public_routes():
+    paths = client.get("/openapi.json").json()["paths"]
+    assert {"/health", "/ready", "/v1/ask", "/v1/documents"} <= set(paths)
