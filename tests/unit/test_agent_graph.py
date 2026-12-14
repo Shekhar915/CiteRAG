@@ -92,3 +92,15 @@ def test_single_attempt_never_rewrites():
     llm = ScriptedLLM(grades=["no"])
     response = run_agent("q?", lambda q: [hit()], llm, max_attempts=1)
     assert response.grounded is False and llm.calls["rewrite"] == 0
+
+
+def test_answer_call_receives_the_retrieved_context():
+    seen = []
+
+    class SpyLLM(ScriptedLLM):
+        def invoke(self, messages):
+            seen.append(messages[1][1])
+            return super().invoke(messages)
+
+    run_agent("How long?", lambda q: [hit("Refunds take 14 days.")], SpyLLM(grades=["yes"]))
+    assert any("Refunds take 14 days." in text for text in seen)
