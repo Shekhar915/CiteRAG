@@ -135,3 +135,14 @@ def test_documents_are_listed_alphabetically(tmp_path):
         doc.write_text("Refund policy", encoding="utf-8")
         pipeline.ingest(doc)
     assert [d.name for d in pipeline.list_documents()] == ["a.txt", "b.txt", "c.txt"]
+
+
+def test_document_hash_changes_when_content_changes(tmp_path):
+    doc = tmp_path / "policy.txt"
+    doc.write_text("Refund requests take 14 days.", encoding="utf-8")
+    pipeline = make_pipeline()
+    pipeline.ingest(doc)
+    first = pipeline.list_documents()[0].sha256
+    doc.write_text("Refund requests take 30 days.", encoding="utf-8")
+    pipeline.ingest(doc)
+    assert pipeline.list_documents()[0].sha256 != first
