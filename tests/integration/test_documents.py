@@ -89,3 +89,15 @@ def test_delete_removes_document_and_404s_when_missing():
     assert client.delete("/v1/documents/a.txt").status_code == 204
     assert client.get("/v1/documents").json() == []
     assert client.delete("/v1/documents/a.txt").status_code == 404
+
+
+def test_listing_is_empty_before_any_upload():
+    assert client_with(FakePipeline()).get("/v1/documents").json() == []
+
+
+def test_multiple_uploads_are_listed_in_name_order():
+    client = client_with(FakePipeline())
+    upload(client, "b.txt")
+    upload(client, "a.txt")
+    names = [d["name"] for d in client.get("/v1/documents").json()]
+    assert names == ["a.txt", "b.txt"]
