@@ -12,3 +12,14 @@ def test_ingest_file_chunks_with_configured_size(tmp_path):
     assert len(chunks) > 1
     assert all(c.source == "doc.txt" for c in chunks)
     assert all(len(c.text) <= 150 for c in chunks)
+
+def test_ingest_unsupported_file_raises(tmp_path):
+    import pytest
+
+    from citerag.core.config import Settings
+    from citerag.ingestion.service import ingest_file
+
+    f = tmp_path / "x.exe"
+    f.write_bytes(b"00")
+    with pytest.raises(ValueError):
+        ingest_file(f, Settings(_env_file=None))
