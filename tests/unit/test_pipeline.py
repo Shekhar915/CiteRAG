@@ -117,3 +117,21 @@ def test_list_documents_reports_chunk_counts(tmp_path):
 
     docs = {d.name: d.chunks for d in pipeline.list_documents()}
     assert docs == {"a.txt": 1, "b.txt": 1}
+
+
+def test_ask_respects_top_k(tmp_path):
+    pipeline = make_pipeline()
+    for i in range(4):
+        doc = tmp_path / f"d{i}.txt"
+        doc.write_text(f"Refund note number {i}", encoding="utf-8")
+        pipeline.ingest(doc)
+    assert len(pipeline.ask("refund", top_k=2).citations) <= 2
+
+
+def test_documents_are_listed_alphabetically(tmp_path):
+    pipeline = make_pipeline()
+    for name in ("b.txt", "a.txt", "c.txt"):
+        doc = tmp_path / name
+        doc.write_text("Refund policy", encoding="utf-8")
+        pipeline.ingest(doc)
+    assert [d.name for d in pipeline.list_documents()] == ["a.txt", "b.txt", "c.txt"]
