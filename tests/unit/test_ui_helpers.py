@@ -63,3 +63,8 @@ def test_filename_with_path_is_reduced_to_its_basename():
 
 def test_empty_upload_list_gives_no_results():
     assert ingest_uploads(FakePipeline(), []) == []
+
+
+def test_result_reports_chunk_count():
+    result = ingest_uploads(FakePipeline(), [("a.txt", b"hello")])[0]
+    assert result.chunks == 3 and result.unchanged is False and result.error is None
