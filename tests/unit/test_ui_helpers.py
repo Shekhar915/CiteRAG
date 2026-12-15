@@ -59,3 +59,7 @@ def test_filename_with_path_is_reduced_to_its_basename():
     results = ingest_uploads(pipeline, [("../../evil/notes.txt", b"hi")])
     assert results[0].name == "notes.txt"
     assert pipeline.seen == [("notes.txt", "hi")]
+
+
+def test_empty_upload_list_gives_no_results():
+    assert ingest_uploads(FakePipeline(), []) == []
