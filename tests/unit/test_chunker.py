@@ -64,3 +64,7 @@ def test_chunk_offsets_stay_inside_the_text():
     text = "word " * 400
     for c in chunk_text(text, "doc.txt", size=100, overlap=10):
         assert 0 <= c.start < c.end <= len(text)
+
+
+def test_whitespace_only_text_gives_no_chunks():
+    assert chunk_text("   \n\t  ", "doc.txt") == []
