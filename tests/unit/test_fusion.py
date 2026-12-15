@@ -35,3 +35,9 @@ def test_top_k_zero_returns_nothing():
 def test_single_ranking_keeps_its_order():
     ranking = [hit(0), hit(1), hit(2)]
     assert [h.chunk.index for h in reciprocal_rank_fusion([ranking], top_k=3)] == [0, 1, 2]
+
+
+def test_fused_scores_are_positive_and_descending():
+    fused = reciprocal_rank_fusion([[hit(0), hit(1)], [hit(1), hit(2)]], top_k=3)
+    scores = [h.score for h in fused]
+    assert all(s > 0 for s in scores) and scores == sorted(scores, reverse=True)
