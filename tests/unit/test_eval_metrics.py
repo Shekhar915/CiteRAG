@@ -34,3 +34,8 @@ def test_mrr_of_all_misses_is_zero():
 
 def test_perfect_ranking_has_mrr_one():
     assert mean_reciprocal_rank([1, 1, 1]) == 1.0
+
+
+def test_hit_rate_grows_with_k():
+    ranks = [1, 2, 5, None]
+    assert [hit_rate(ranks, k) for k in (1, 2, 5)] == [0.25, 0.5, 0.75]
