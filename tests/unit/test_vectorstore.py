@@ -56,3 +56,11 @@ def test_cosine_with_zero_vector_is_zero():
 
 def test_search_on_empty_store_returns_nothing():
     assert InMemoryVectorStore().search([1.0, 0.0], top_k=3) == []
+
+
+def test_results_are_sorted_best_first():
+    store = InMemoryVectorStore()
+    store.add([make_chunk("a", 0), make_chunk("b", 1), make_chunk("c", 2)],
+              [[0.0, 1.0], [1.0, 0.0], [0.7, 0.7]])
+    scores = [h.score for h in store.search([1.0, 0.0], top_k=3)]
+    assert scores == sorted(scores, reverse=True)
