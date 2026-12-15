@@ -57,3 +57,10 @@ def test_load_text_reads_utf8_content(tmp_path):
     f = tmp_path / "es.txt"
     f.write_text("Política de reembolso: 30 días", encoding="utf-8")
     assert "30 días" in load_text(f)[0].text
+
+
+def test_file_without_extension_is_rejected_with_a_clear_message(tmp_path):
+    f = tmp_path / "README"
+    f.write_text("x", encoding="utf-8")
+    with pytest.raises(ValueError, match="none"):
+        load_document(f)
