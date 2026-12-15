@@ -79,3 +79,10 @@ def test_removing_an_unknown_source_keeps_the_index_intact():
     index.add([make_chunk("refund policy")])
     index.remove_source("missing.txt")
     assert len(index.search("refund", top_k=3)) == 1
+
+
+def test_results_are_sorted_by_score():
+    index = BM25Index()
+    index.add([make_chunk("refund", 0), make_chunk("refund refund refund policy", 1), make_chunk("other", 2)])
+    scores = [h.score for h in index.search("refund", top_k=5)]
+    assert scores == sorted(scores, reverse=True)
