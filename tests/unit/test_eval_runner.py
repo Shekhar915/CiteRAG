@@ -162,3 +162,14 @@ def test_embedding_empty_text_gives_a_zero_vector():
 
 def test_hashing_embedder_is_stable_across_instances():
     assert HashingEmbedder().embed_query("refund") == HashingEmbedder().embed_query("refund")
+
+
+def test_evaluate_passes_k_to_the_retriever():
+    seen = []
+
+    def retriever(question, k):
+        seen.append(k)
+        return []
+
+    evaluate(retriever, [ITEM], k=7)
+    assert seen == [7]
