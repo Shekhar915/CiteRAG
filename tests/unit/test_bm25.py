@@ -86,3 +86,9 @@ def test_results_are_sorted_by_score():
     index.add([make_chunk("refund", 0), make_chunk("refund refund refund policy", 1), make_chunk("other", 2)])
     scores = [h.score for h in index.search("refund", top_k=5)]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_filter_on_unknown_source_returns_nothing():
+    index = BM25Index()
+    index.add([make_chunk("refund policy")])
+    assert index.search("refund", top_k=3, source="missing.txt") == []
