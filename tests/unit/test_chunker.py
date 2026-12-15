@@ -53,3 +53,8 @@ def test_chunk_pages_keeps_page_numbers_and_unique_indexes():
 def test_chunk_text_is_deterministic():
     text = "word " * 500
     assert chunk_text(text, "a.txt", 200, 20) == chunk_text(text, "a.txt", 200, 20)
+
+
+def test_chunk_indexes_are_sequential_from_zero():
+    chunks = chunk_text("word " * 400, "doc.txt", size=100, overlap=10)
+    assert [c.index for c in chunks] == list(range(len(chunks)))
