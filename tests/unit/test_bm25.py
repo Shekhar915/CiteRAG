@@ -72,3 +72,10 @@ def test_search_is_case_insensitive():
     index = BM25Index()
     index.add([make_chunk("Refund Policy")])
     assert len(index.search("REFUND", top_k=3)) == 1
+
+
+def test_removing_an_unknown_source_keeps_the_index_intact():
+    index = BM25Index()
+    index.add([make_chunk("refund policy")])
+    index.remove_source("missing.txt")
+    assert len(index.search("refund", top_k=3)) == 1
