@@ -158,3 +158,7 @@ def test_report_without_misses_has_no_missed_section():
 
 def test_embedding_empty_text_gives_a_zero_vector():
     assert set(HashingEmbedder(dims=8).embed_query("")) == {0.0}
+
+
+def test_hashing_embedder_is_stable_across_instances():
+    assert HashingEmbedder().embed_query("refund") == HashingEmbedder().embed_query("refund")
