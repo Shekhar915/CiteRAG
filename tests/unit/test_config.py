@@ -27,3 +27,10 @@ def test_example_env_lists_every_setting():
     text = (Path(__file__).resolve().parents[2] / ".env.example").read_text(encoding="utf-8")
     for name in Settings.model_fields:
         assert f"{name.upper()}=" in text, name
+
+
+def test_default_overlap_is_smaller_than_chunk_size():
+    from citerag.core.config import Settings
+
+    s = Settings(_env_file=None)
+    assert s.chunk_overlap < s.chunk_size
