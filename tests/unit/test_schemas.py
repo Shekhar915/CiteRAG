@@ -32,3 +32,7 @@ def test_ask_response_defaults_to_grounded_with_no_citations():
 
 def test_ask_request_accepts_the_longest_allowed_question():
     assert AskRequest(question="x" * 2000).question == "x" * 2000
+
+
+def test_citation_snippet_defaults_to_empty():
+    assert Citation(source="a.md", chunk_index=0).snippet == ""
