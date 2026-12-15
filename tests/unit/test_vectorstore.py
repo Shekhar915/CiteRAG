@@ -64,3 +64,10 @@ def test_results_are_sorted_best_first():
               [[0.0, 1.0], [1.0, 0.0], [0.7, 0.7]])
     scores = [h.score for h in store.search([1.0, 0.0], top_k=3)]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_removing_an_unknown_source_is_a_no_op():
+    store = InMemoryVectorStore()
+    store.add([make_chunk("a")], [[1.0, 0.0]])
+    store.remove_source("missing.txt")
+    assert len(store.search([1.0, 0.0], top_k=5)) == 1
