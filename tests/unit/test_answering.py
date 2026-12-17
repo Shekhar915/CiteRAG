@@ -112,3 +112,8 @@ def test_citation_markers_with_repeats_select_each_hit_once():
 def test_content_text_strips_whitespace_and_none():
     assert content_text("  hi \n") == "hi"
     assert content_text(None) == ""
+
+
+def test_messages_use_system_then_user_roles():
+    messages = build_messages("What?", [hit("context text")])
+    assert [role for role, _ in messages] == ["system", "user"]
