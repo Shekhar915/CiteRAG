@@ -75,3 +75,15 @@ def test_blank_query_is_rejected():
 
     with pytest.raises(ValueError):
         hybrid_search("   ", Embedder(), InMemoryVectorStore(), BM25Index())
+
+
+def test_index_hybrid_with_no_chunks_skips_the_embedder():
+    from citerag.retrieval.bm25 import BM25Index
+    from citerag.retrieval.hybrid import index_hybrid
+    from citerag.retrieval.vectorstore import InMemoryVectorStore
+
+    class Boom:
+        def embed_documents(self, texts):
+            raise AssertionError("embedder should not be called")
+
+    assert index_hybrid([], Boom(), InMemoryVectorStore(), BM25Index()) == 0
