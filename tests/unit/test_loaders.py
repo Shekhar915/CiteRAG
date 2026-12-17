@@ -64,3 +64,9 @@ def test_file_without_extension_is_rejected_with_a_clear_message(tmp_path):
     f.write_text("x", encoding="utf-8")
     with pytest.raises(ValueError, match="none"):
         load_document(f)
+
+
+def test_file_exactly_at_the_size_limit_is_accepted(tmp_path):
+    f = tmp_path / "a.txt"
+    f.write_text("12345", encoding="utf-8")
+    assert load_document(f, max_bytes=5)[0].text == "12345"
