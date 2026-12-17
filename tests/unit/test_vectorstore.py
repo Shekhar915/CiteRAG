@@ -77,3 +77,9 @@ def test_large_top_k_returns_all_chunks():
     store = InMemoryVectorStore()
     store.add([make_chunk("a", 0), make_chunk("b", 1)], [[1.0, 0.0], [0.0, 1.0]])
     assert len(store.search([1.0, 0.0], top_k=50)) == 2
+
+
+def test_source_filter_with_unknown_source_returns_nothing():
+    store = InMemoryVectorStore()
+    store.add([make_chunk("a")], [[1.0, 0.0]])
+    assert store.search([1.0, 0.0], top_k=3, source="missing.txt") == []
