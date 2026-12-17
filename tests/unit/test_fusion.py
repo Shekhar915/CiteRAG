@@ -41,3 +41,8 @@ def test_fused_scores_are_positive_and_descending():
     fused = reciprocal_rank_fusion([[hit(0), hit(1)], [hit(1), hit(2)]], top_k=3)
     scores = [h.score for h in fused]
     assert all(s > 0 for s in scores) and scores == sorted(scores, reverse=True)
+
+
+def test_top_k_larger_than_candidates_returns_all_unique_hits():
+    fused = reciprocal_rank_fusion([[hit(0), hit(1)], [hit(1), hit(2)]], top_k=50)
+    assert sorted(h.chunk.index for h in fused) == [0, 1, 2]
