@@ -36,3 +36,8 @@ def test_ask_request_accepts_the_longest_allowed_question():
 
 def test_citation_snippet_defaults_to_empty():
     assert Citation(source="a.md", chunk_index=0).snippet == ""
+
+
+def test_top_k_boundaries_are_accepted():
+    assert AskRequest(question="valid question", top_k=1).top_k == 1
+    assert AskRequest(question="valid question", top_k=20).top_k == 20
