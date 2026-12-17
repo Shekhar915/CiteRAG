@@ -92,3 +92,7 @@ def test_filter_on_unknown_source_returns_nothing():
     index = BM25Index()
     index.add([make_chunk("refund policy")])
     assert index.search("refund", top_k=3, source="missing.txt") == []
+
+
+def test_tokenize_empty_string_gives_no_tokens():
+    assert tokenize("") == []
