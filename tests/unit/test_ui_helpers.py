@@ -68,3 +68,7 @@ def test_empty_upload_list_gives_no_results():
 def test_result_reports_chunk_count():
     result = ingest_uploads(FakePipeline(), [("a.txt", b"hello")])[0]
     assert result.chunks == 3 and result.unchanged is False and result.error is None
+
+
+def test_format_citation_shows_page_one():
+    assert format_citation(Citation(source="a.pdf", chunk_index=1, page=1)) == "a.pdf · page 1 · chunk 1"
