@@ -41,3 +41,8 @@ def test_citation_snippet_defaults_to_empty():
 def test_top_k_boundaries_are_accepted():
     assert AskRequest(question="valid question", top_k=1).top_k == 1
     assert AskRequest(question="valid question", top_k=20).top_k == 20
+
+
+def test_citation_chunk_index_cannot_be_negative():
+    with pytest.raises(ValidationError):
+        Citation(source="a.md", chunk_index=-1)
