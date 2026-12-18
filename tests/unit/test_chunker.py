@@ -79,3 +79,8 @@ def test_zero_overlap_chunks_do_not_overlap():
 def test_large_size_keeps_short_text_in_one_chunk():
     chunks = chunk_text("a short note", "doc.txt", size=5000, overlap=100)
     assert len(chunks) == 1 and chunks[0].text == "a short note"
+
+
+def test_chunks_never_exceed_the_configured_size():
+    for c in chunk_text("word " * 500, "doc.txt", size=120, overlap=20):
+        assert len(c.text) <= 120
