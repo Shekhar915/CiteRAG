@@ -34,3 +34,10 @@ def test_default_overlap_is_smaller_than_chunk_size():
 
     s = Settings(_env_file=None)
     assert s.chunk_overlap < s.chunk_size
+
+
+def test_default_upload_and_timeout_limits():
+    from citerag.core.config import Settings
+
+    s = Settings(_env_file=None)
+    assert s.max_upload_mb == 10 and s.llm_timeout_seconds == 60
