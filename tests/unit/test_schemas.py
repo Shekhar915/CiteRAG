@@ -46,3 +46,8 @@ def test_top_k_boundaries_are_accepted():
 def test_citation_chunk_index_cannot_be_negative():
     with pytest.raises(ValidationError):
         Citation(source="a.md", chunk_index=-1)
+
+
+def test_citation_serialises_to_a_plain_dict():
+    data = Citation(source="a.md", chunk_index=2, page=4, snippet="x").model_dump()
+    assert data == {"source": "a.md", "chunk_index": 2, "page": 4, "snippet": "x"}
