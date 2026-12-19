@@ -83,3 +83,8 @@ def test_source_filter_with_unknown_source_returns_nothing():
     store = InMemoryVectorStore()
     store.add([make_chunk("a")], [[1.0, 0.0]])
     assert store.search([1.0, 0.0], top_k=3, source="missing.txt") == []
+
+
+def test_cosine_is_symmetric():
+    a, b = [1.0, 2.0, 3.0], [3.0, 1.0, 0.5]
+    assert cosine(a, b) == pytest.approx(cosine(b, a))
