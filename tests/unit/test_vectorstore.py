@@ -88,3 +88,7 @@ def test_source_filter_with_unknown_source_returns_nothing():
 def test_cosine_is_symmetric():
     a, b = [1.0, 2.0, 3.0], [3.0, 1.0, 0.5]
     assert cosine(a, b) == pytest.approx(cosine(b, a))
+
+
+def test_cosine_ignores_vector_magnitude():
+    assert cosine([1.0, 1.0], [5.0, 5.0]) == pytest.approx(1.0)
