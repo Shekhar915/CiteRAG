@@ -117,3 +117,7 @@ def test_content_text_strips_whitespace_and_none():
 def test_messages_use_system_then_user_roles():
     messages = build_messages("What?", [hit("context text")])
     assert [role for role, _ in messages] == ["system", "user"]
+
+
+def test_empty_hit_list_gives_empty_context():
+    assert build_context([]) == ""
