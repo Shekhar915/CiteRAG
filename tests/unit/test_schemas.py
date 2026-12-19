@@ -51,3 +51,7 @@ def test_citation_chunk_index_cannot_be_negative():
 def test_citation_serialises_to_a_plain_dict():
     data = Citation(source="a.md", chunk_index=2, page=4, snippet="x").model_dump()
     assert data == {"source": "a.md", "chunk_index": 2, "page": 4, "snippet": "x"}
+
+
+def test_ask_request_is_not_agentic_by_default():
+    assert AskRequest(question="valid question").agentic is False
