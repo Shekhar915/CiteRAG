@@ -72,3 +72,8 @@ def test_result_reports_chunk_count():
 
 def test_format_citation_shows_page_one():
     assert format_citation(Citation(source="a.pdf", chunk_index=1, page=1)) == "a.pdf · page 1 · chunk 1"
+
+
+def test_results_keep_the_upload_order():
+    results = ingest_uploads(FakePipeline(), [("b.txt", b"1"), ("a.txt", b"2")])
+    assert [r.name for r in results] == ["b.txt", "a.txt"]
