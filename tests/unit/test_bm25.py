@@ -100,3 +100,7 @@ def test_tokenize_empty_string_gives_no_tokens():
 
 def test_tokenize_keeps_digits():
     assert "30" in tokenize("within 30 days")
+
+
+def test_empty_index_with_filter_returns_nothing():
+    assert BM25Index().search("refund", top_k=3, source="a.txt") == []
