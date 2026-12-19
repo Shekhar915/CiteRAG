@@ -96,3 +96,7 @@ def test_filter_on_unknown_source_returns_nothing():
 
 def test_tokenize_empty_string_gives_no_tokens():
     assert tokenize("") == []
+
+
+def test_tokenize_keeps_digits():
+    assert "30" in tokenize("within 30 days")
