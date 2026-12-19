@@ -92,3 +92,7 @@ def test_cosine_is_symmetric():
 
 def test_cosine_ignores_vector_magnitude():
     assert cosine([1.0, 1.0], [5.0, 5.0]) == pytest.approx(1.0)
+
+
+def test_opposite_vectors_score_minus_one():
+    assert cosine([1.0, 0.0], [-1.0, 0.0]) == pytest.approx(-1.0)
