@@ -70,3 +70,10 @@ def test_file_exactly_at_the_size_limit_is_accepted(tmp_path):
     f = tmp_path / "a.txt"
     f.write_text("12345", encoding="utf-8")
     assert load_document(f, max_bytes=5)[0].text == "12345"
+
+
+def test_markdown_file_loads_as_a_single_unnumbered_page(tmp_path):
+    f = tmp_path / "n.markdown"
+    f.write_text("# T\n\nbody", encoding="utf-8")
+    pages = load_document(f)
+    assert len(pages) == 1 and pages[0].page is None
