@@ -51,3 +51,8 @@ def test_top_k_larger_than_candidates_returns_all_unique_hits():
 def test_duplicate_hits_in_one_ranking_appear_once():
     fused = reciprocal_rank_fusion([[hit(0), hit(0), hit(1)]], top_k=5)
     assert sorted(h.chunk.index for h in fused) == [0, 1]
+
+
+def test_fusion_returns_the_original_chunks():
+    fused = reciprocal_rank_fusion([[hit(3)]], top_k=1)
+    assert fused[0].chunk.text == "3"
