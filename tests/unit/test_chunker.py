@@ -88,3 +88,7 @@ def test_chunks_never_exceed_the_configured_size():
 
 def test_chunk_text_is_never_blank():
     assert all(c.text.strip() for c in chunk_text("word " * 300, "doc.txt", size=90, overlap=10))
+
+
+def test_chunks_keep_the_source_name():
+    assert {c.source for c in chunk_text("word " * 100, "notes.md", size=80, overlap=10)} == {"notes.md"}
