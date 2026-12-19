@@ -84,3 +84,7 @@ def test_large_size_keeps_short_text_in_one_chunk():
 def test_chunks_never_exceed_the_configured_size():
     for c in chunk_text("word " * 500, "doc.txt", size=120, overlap=20):
         assert len(c.text) <= 120
+
+
+def test_chunk_text_is_never_blank():
+    assert all(c.text.strip() for c in chunk_text("word " * 300, "doc.txt", size=90, overlap=10))
