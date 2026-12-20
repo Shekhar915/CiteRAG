@@ -77,3 +77,9 @@ def test_markdown_file_loads_as_a_single_unnumbered_page(tmp_path):
     f.write_text("# T\n\nbody", encoding="utf-8")
     pages = load_document(f)
     assert len(pages) == 1 and pages[0].page is None
+
+
+def test_load_text_records_the_file_name_as_source(tmp_path):
+    f = tmp_path / "guide.txt"
+    f.write_text("some text", encoding="utf-8")
+    assert load_text(f)[0].source == "guide.txt"
