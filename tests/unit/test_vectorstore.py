@@ -96,3 +96,10 @@ def test_cosine_ignores_vector_magnitude():
 
 def test_opposite_vectors_score_minus_one():
     assert cosine([1.0, 0.0], [-1.0, 0.0]) == pytest.approx(-1.0)
+
+
+def test_search_hits_carry_the_stored_chunk():
+    store = InMemoryVectorStore()
+    chunk = make_chunk("stored text", 4)
+    store.add([chunk], [[1.0, 0.0]])
+    assert store.search([1.0, 0.0], top_k=1)[0].chunk == chunk
