@@ -104,3 +104,10 @@ def test_tokenize_keeps_digits():
 
 def test_empty_index_with_filter_returns_nothing():
     assert BM25Index().search("refund", top_k=3, source="a.txt") == []
+
+
+def test_query_matching_more_terms_scores_higher():
+    index = BM25Index()
+    index.add([make_chunk("refund policy days", 0), make_chunk("refund only", 1)])
+    hits = index.search("refund policy days", top_k=2)
+    assert hits[0].chunk.index == 0
