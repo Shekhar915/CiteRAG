@@ -92,3 +92,8 @@ def test_chunk_text_is_never_blank():
 
 def test_chunks_keep_the_source_name():
     assert {c.source for c in chunk_text("word " * 100, "notes.md", size=80, overlap=10)} == {"notes.md"}
+
+
+def test_consecutive_chunks_share_overlapping_text():
+    chunks = chunk_text("word " * 300, "doc.txt", size=100, overlap=30)
+    assert chunks[1].start < chunks[0].end
