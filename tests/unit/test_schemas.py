@@ -55,3 +55,7 @@ def test_citation_serialises_to_a_plain_dict():
 
 def test_ask_request_is_not_agentic_by_default():
     assert AskRequest(question="valid question").agentic is False
+
+
+def test_three_character_question_is_the_minimum():
+    assert AskRequest(question="abc").question == "abc"
