@@ -39,3 +39,10 @@ def test_perfect_ranking_has_mrr_one():
 def test_hit_rate_grows_with_k():
     ranks = [1, 2, 5, None]
     assert [hit_rate(ranks, k) for k in (1, 2, 5)] == [0.25, 0.5, 0.75]
+
+
+def test_hit_rate_counts_rank_exactly_at_k():
+    from citerag.evaluation.metrics import hit_rate
+
+    assert hit_rate([3], k=3) == 1.0
+    assert hit_rate([4], k=3) == 0.0
