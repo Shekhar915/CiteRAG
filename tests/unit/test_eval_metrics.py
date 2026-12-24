@@ -58,3 +58,9 @@ def test_mrr_of_all_misses_is_zero():
     from citerag.evaluation.metrics import mean_reciprocal_rank
 
     assert mean_reciprocal_rank([None, None]) == 0.0
+
+
+def test_mrr_averages_reciprocal_ranks():
+    from citerag.evaluation.metrics import mean_reciprocal_rank
+
+    assert mean_reciprocal_rank([1, 2]) == 0.75
