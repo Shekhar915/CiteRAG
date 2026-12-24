@@ -46,3 +46,9 @@ def test_hit_rate_counts_rank_exactly_at_k():
 
     assert hit_rate([3], k=3) == 1.0
     assert hit_rate([4], k=3) == 0.0
+
+
+def test_first_relevant_rank_ignores_later_hits():
+    from citerag.evaluation.metrics import first_relevant_rank
+
+    assert first_relevant_rank([False, True, True]) == 2
