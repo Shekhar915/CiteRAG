@@ -64,3 +64,9 @@ def test_mrr_averages_reciprocal_ranks():
     from citerag.evaluation.metrics import mean_reciprocal_rank
 
     assert mean_reciprocal_rank([1, 2]) == 0.75
+
+
+def test_hit_rate_of_empty_ranks_is_zero():
+    from citerag.evaluation.metrics import hit_rate
+
+    assert hit_rate([], k=5) == 0.0
