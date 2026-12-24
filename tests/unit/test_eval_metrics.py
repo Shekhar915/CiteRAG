@@ -52,3 +52,9 @@ def test_first_relevant_rank_ignores_later_hits():
     from citerag.evaluation.metrics import first_relevant_rank
 
     assert first_relevant_rank([False, True, True]) == 2
+
+
+def test_mrr_of_all_misses_is_zero():
+    from citerag.evaluation.metrics import mean_reciprocal_rank
+
+    assert mean_reciprocal_rank([None, None]) == 0.0
